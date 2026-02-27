@@ -1,11 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Job Application Tracker</title>
+  </head>
+  <body class="bg-[#F8FAFC] mt-3">
+    <header class="w-[85%] mx-auto">
+      <h1 class="text-6xl font-bold text-[#002C5C] mb-5">
+        Job Application Tracker
+      </h1>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-xl">
+          <p>Total</p>
+          <p id="total" class="font-bold text-[#002C5C]">0</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl">
+          <p>Interview</p>
+          <p id="Interview" class="text-[#10B981] font-bold">0</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl">
+          <p>Rejected</p>
+          <p id="rejected" class="text-[#EF4444] font-bold">0</p>
+        </div>
+      </div>
+    </header>
+    <hr class="w-[85%] mx-auto my-8 text-[#E6E7E9]" />
+
+    <section class="w-[85%] mx-auto space-y-5">
+      <div class="flex justify-between">
+        <p class="text-2xl font-bold">Available Jobs</p>
+        <p>8 jobs</p>
+      </div>
+      <div class="space-x-2">
+        <button class="bg-white px-4 py-3 rounded-xl w-24 text-center">
+          All
+        </button>
+        <button class="bg-white px-4 py-3 rounded-xl w-24 text-center">
+          Interview
+        </button>
+        <button class="bg-white px-4 py-3 rounded-xl w-24 text-center">
+          Rejected
+        </button>
+      </div>
+    </section>
+
+    <section class="w-[85%] mx-auto">
+     <div class="bg-white">
+         <h2>Mobile First Corp</h2>
+      <p>React Native Developer</p>
+      <p>
+        <span>Los Angeles, CA</span> • <span>Part-time</span> •
+        <span>$80,000 - $120,000</span>
+      </p>
+      <span
+        class="px-3 py-1 text-sm font-semibold text-red-700 rounded-xl"
+      >
+        Not Applied
+      </span>
+     </div>
+    </section>
+  </body>
 </html>
