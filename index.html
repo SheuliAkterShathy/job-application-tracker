@@ -4,64 +4,375 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <title>Job Application Tracker</title>
   </head>
   <body class="bg-[#F8FAFC] mt-3">
     <header class="w-[85%] mx-auto">
-      <h1 class="text-6xl font-bold text-[#002C5C] mb-5">
+      <h1 class="text-2xl md:text-6xl font-bold text-[#002C5C] mb-5">
         Job Application Tracker
       </h1>
-      <div class="grid grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-xl">
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow">
           <p>Total</p>
-          <p id="total" class="font-bold text-[#002C5C]">0</p>
+          <p id="total" class="font-bold text-[#002C5C] text-2xl">0</p>
         </div>
 
-        <div class="bg-white p-5 rounded-xl">
+        <div class="bg-white p-5 rounded-xl shadow">
           <p>Interview</p>
-          <p id="Interview" class="text-[#10B981] font-bold">0</p>
+          <p id="Interview" class="text-[#10B981] font-bold text-2xl">0</p>
         </div>
 
-        <div class="bg-white p-5 rounded-xl">
+        <div class="bg-white p-5 rounded-xl shadow">
           <p>Rejected</p>
-          <p id="rejected" class="text-[#EF4444] font-bold">0</p>
+          <p id="rejected" class="text-[#EF4444] font-bold text-2xl">0</p>
         </div>
       </div>
     </header>
     <hr class="w-[85%] mx-auto my-8 text-[#E6E7E9]" />
 
-    <section class="w-[85%] mx-auto space-y-5">
-      <div class="flex justify-between">
+
+
+   <main class="w-[85%] mx-auto">
+     <section class=" space-y-5">
+      <div class="md:flex justify-between">
         <p class="text-2xl font-bold">Available Jobs</p>
         <p>8 jobs</p>
       </div>
       <div class="space-x-2">
-        <button class="bg-white px-4 py-3 rounded-xl w-24 text-center">
+        <button
+          class="bg-[#3B82F6] px-4 py-3 rounded-xl w-24 text-center cursor-pointer"
+        >
           All
         </button>
-        <button class="bg-white px-4 py-3 rounded-xl w-24 text-center">
+        <button
+          class="bg-white px-4 py-3 rounded-xl w-24 text-center cursor-pointer"
+        >
           Interview
         </button>
-        <button class="bg-white px-4 py-3 rounded-xl w-24 text-center">
+        <button
+          class="bg-white px-4 py-3 rounded-xl w-24 text-center cursor-pointer"
+        >
           Rejected
         </button>
       </div>
     </section>
 
-    <section class="w-[85%] mx-auto">
-     <div class="bg-white">
-         <h2>Mobile First Corp</h2>
-      <p>React Native Developer</p>
-      <p>
-        <span>Los Angeles, CA</span> • <span>Part-time</span> •
-        <span>$80,000 - $120,000</span>
-      </p>
-      <span
-        class="px-3 py-1 text-sm font-semibold text-red-700 rounded-xl"
+    <section id="allCards" class=" mt-4 space-y-4">
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
       >
-        Not Applied
-      </span>
-     </div>
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">Mobile First Corp</h2>
+            <p>React Native Developer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+            Create stunning web experiences for high-profile clients. Must have
+            portfolio and experience with modern web design trends.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">WebFlow Agency</h2>
+            <p>Web Designer & Developer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+            Create stunning web experiences for high-profile clients. Must have
+            portfolio and experience with modern web design trends.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">DataViz Solutions</h2>
+            <p>Data Visualization Specialist</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+           Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">CloudFirst Inc</h2>
+            <p>Backend Developer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+          Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">Innovation Labs</h2>
+            <p>UI/UX Engineer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+          Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+      
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">StartupXYZ</h2>
+            <p>Full Stack Engineer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+        Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">TechCorp Industries</h2>
+            <p>Senior Frontend Developer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+         We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div> 
+
+      <div
+        class="bg-white p-6 rounded-lg md:flex justify-between items-start shadow"
+      >
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-bold text-[#002C5C] text-[18px]">MegaCorp Solutions</h2>
+            <p>Javascript Developer</p>
+          </div>
+          <p>
+            <span>Los Angeles, CA</span> • <span>Part-time</span> •
+            <span>$80,000 - $120,000</span>
+          </p>
+          <span
+            class="border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+          >
+            NOT APPLIED
+          </span>
+          <p class="mt-5">
+        Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.
+          </p>
+          <button
+            class="border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            INTERVIEW
+          </button>
+          <button
+            class="border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+          >
+            REJECTED
+          </button>
+        </div>
+        <button
+          class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
     </section>
+   </main>
+
+   <script src="script/script.js"></script>
   </body>
 </html>
