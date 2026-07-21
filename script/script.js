@@ -5,9 +5,13 @@ let total = document.getElementById("total");
 let interviewCount = document.getElementById("interviewCount");
 let rejectedCount = document.getElementById("rejectedCount");
 
+const allFilterBtn = document.getElementById("all-filter-btn");
+const interviewFilterBtn = document.getElementById("interview-filter-btn");
+const rejectedFilterBtn = document.getElementById("rejected-filter-btn");
+
 const mainContainer = document.querySelector("main");
 const allCardSection = document.getElementById("allCards");
-const filterSection = document.getElementById('filtered-section');
+const filterSection = document.getElementById("filtered-section");
 
 function calculateCount() {
   total.innerText = allCardSection.children.length;
@@ -17,9 +21,27 @@ function calculateCount() {
 
 calculateCount();
 
-function toggleStyle(id){
-    renterInterview()
-//  console.log('jjh',id)
+function toggleStyle(id) {
+  allFilterBtn.classList.add("bg-white");
+  interviewFilterBtn.classList.add("bg-white");
+  rejectedFilterBtn.classList.add("bg-white");
+
+  allFilterBtn.classList.remove("bg-[#3B82F6]");
+  interviewFilterBtn.classList.remove("bg-[#3B82F6]");
+  rejectedFilterBtn.classList.remove("bg-[#3B82F6]");
+
+  // console.log(id);
+  const selected = document.getElementById(id);
+  selected.classList.remove('bg-white');
+  selected.classList.add("bg-[#3B82F6]");
+
+  if (id == "interview-filter-btn") {
+    allCardSection.classList.add("hidden");
+    filterSection.classList.remove("hidden");
+    renterInterview();
+  }
+
+  //  console.log('jjh',id)
 }
 
 mainContainer.addEventListener("click", function (event) {
@@ -27,7 +49,7 @@ mainContainer.addEventListener("click", function (event) {
     const parenNode = event.target.parentNode.parentNode;
 
     const companyName = parenNode.querySelector(".company-name").innerText;
-    const developerName = parenNode.querySelector(".developer").innerText;
+    const developer = parenNode.querySelector(".developer").innerText;
     const status = parenNode.querySelector(".status").innerText;
     const notes = parenNode.querySelector(".notes").innerText;
 
@@ -35,7 +57,7 @@ mainContainer.addEventListener("click", function (event) {
 
     const cardInfo = {
       companyName,
-      developerName,
+      developer,
       status: "INTERVIEW",
       notes,
     };
@@ -55,7 +77,7 @@ mainContainer.addEventListener("click", function (event) {
     const parenNode = event.target.parentNode.parentNode;
 
     const companyName = parenNode.querySelector(".company-name").innerText;
-    const developerName = parenNode.querySelector(".developer").innerText;
+    const developer = parenNode.querySelector(".developer").innerText;
     const status = parenNode.querySelector(".status").innerText;
     const notes = parenNode.querySelector(".notes").innerText;
 
@@ -63,7 +85,7 @@ mainContainer.addEventListener("click", function (event) {
 
     const cardInfo = {
       companyName,
-      developerName,
+      developer,
       status: "REJECTED",
       notes,
     };
@@ -82,8 +104,52 @@ mainContainer.addEventListener("click", function (event) {
   }
 });
 
-function renterInterview(){
-    for (let interview of interviewList){
-        console.log(interview)
-    }
+function renterInterview() {
+  filterSection.innerHTML = "";
+
+  for (let interview of interviewList) {
+    let div = document.createElement("div");
+    div.className =
+      "bg-white p-6 rounded-lg md:flex justify-between items-start shadow";
+    div.innerHTML = `
+       <div class="space-y-5">
+            <div>
+              <h2 class="company-name font-bold text-[#002C5C] text-[18px]">
+                ${interview.companyName}
+              </h2>
+              <p class="developer"> ${interview.developer}</p>
+            </div>
+            <p>
+              <span>Los Angeles, CA</span> • <span>Part-time</span> •
+              <span>$80,000 - $120,000</span>
+            </p>
+            <span
+              class="status border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+            >
+              ${interview.status}
+            </span>
+            <p class="notes mt-5">
+              ${interview.notes}
+            </p>
+            <button
+              class="interview-btn border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+            >
+              INTERVIEW
+            </button>
+            <button
+              class="rejected-btn border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+            >
+              REJECTED
+            </button>
+          </div>
+          <button
+            class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+      
+      
+      `;
+    filterSection.appendChild(div);
+  }
 }
