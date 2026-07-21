@@ -35,10 +35,19 @@ function toggleStyle(id) {
   selected.classList.remove('bg-white');
   selected.classList.add("bg-[#3B82F6]");
 
-  if (id == "interview-filter-btn") {
+  if (id == "all-filter-btn") {
+    allCardSection.classList.remove("hidden");
+    filterSection.classList.add("hidden");
+  }
+  else if (id == "interview-filter-btn") {
     allCardSection.classList.add("hidden");
     filterSection.classList.remove("hidden");
     renterInterview();
+  }
+  else if (id == "rejected-filter-btn") {
+    allCardSection.classList.add("hidden");
+    filterSection.classList.remove("hidden");
+    renterRejection();
   }
 
   //  console.log('jjh',id)
@@ -130,6 +139,55 @@ function renterInterview() {
             </span>
             <p class="notes mt-5">
               ${interview.notes}
+            </p>
+            <button
+              class="interview-btn border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+            >
+              INTERVIEW
+            </button>
+            <button
+              class="rejected-btn border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+            >
+              REJECTED
+            </button>
+          </div>
+          <button
+            class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+      
+      
+      `;
+    filterSection.appendChild(div);
+  }
+}
+function renterRejection() {
+  filterSection.innerHTML = "";
+
+  for (let reject of rejectedList) {
+    let div = document.createElement("div");
+    div.className =
+      "bg-white p-6 rounded-lg md:flex justify-between items-start shadow";
+    div.innerHTML = `
+       <div class="space-y-5">
+            <div>
+              <h2 class="company-name font-bold text-[#002C5C] text-[18px]">
+                ${reject.companyName}
+              </h2>
+              <p class="developer"> ${reject.developer}</p>
+            </div>
+            <p>
+              <span>Los Angeles, CA</span> • <span>Part-time</span> •
+              <span>$80,000 - $120,000</span>
+            </p>
+            <span
+              class="status border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+            >
+              ${reject.status}
+            </span>
+            <p class="notes mt-5">
+              ${reject.notes}
             </p>
             <button
               class="interview-btn border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
