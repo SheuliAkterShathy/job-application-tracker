@@ -1,5 +1,6 @@
 let interviewList = [];
 let rejectedList = [];
+let currentStatus = "all";
 
 let total = document.getElementById("total");
 let interviewCount = document.getElementById("interviewCount");
@@ -30,21 +31,21 @@ function toggleStyle(id) {
   interviewFilterBtn.classList.remove("bg-[#3B82F6]");
   rejectedFilterBtn.classList.remove("bg-[#3B82F6]");
 
-  // console.log(id);
   const selected = document.getElementById(id);
-  selected.classList.remove('bg-white');
+
+  currentStatus = id;
+
+  selected.classList.remove("bg-white");
   selected.classList.add("bg-[#3B82F6]");
 
   if (id == "all-filter-btn") {
     allCardSection.classList.remove("hidden");
     filterSection.classList.add("hidden");
-  }
-  else if (id == "interview-filter-btn") {
+  } else if (id == "interview-filter-btn") {
     allCardSection.classList.add("hidden");
     filterSection.classList.remove("hidden");
     renterInterview();
-  }
-  else if (id == "rejected-filter-btn") {
+  } else if (id == "rejected-filter-btn") {
     allCardSection.classList.add("hidden");
     filterSection.classList.remove("hidden");
     renterRejection();
@@ -81,6 +82,9 @@ mainContainer.addEventListener("click", function (event) {
     rejectedList = rejectedList.filter(
       (item) => item.companyName != cardInfo.companyName,
     );
+    if (currentStatus == "rejected-filter-btn") {
+      renterRejection();
+    }
     calculateCount();
   } else if (event.target.classList.contains("rejected-btn")) {
     const parenNode = event.target.parentNode.parentNode;
@@ -109,12 +113,28 @@ mainContainer.addEventListener("click", function (event) {
     interviewList = interviewList.filter(
       (item) => item.companyName != cardInfo.companyName,
     );
+     if (currentStatus == "interview-filter-btn") {
+      renterInterview();
+    }
     calculateCount();
   }
 });
 
+
+function noJobsAvailable(){
+ filterSection.innerHTML = `
+  <div class="w-[85%] mx-auto bg-white p-6 rounded-lg space-y-5 text-center">
+          <i class="fa-regular fa-file fa-4x text-[#002C5C]"></i>
+          <h3>No jobs available</h3>
+          <p>Check back soon for new job opportunities</p>
+      </div>
+ `;
+}
 function renterInterview() {
   filterSection.innerHTML = "";
+  if(interviewList.length==0){
+   noJobsAvailable();
+  }
 
   for (let interview of interviewList) {
     let div = document.createElement("div");
@@ -164,6 +184,10 @@ function renterInterview() {
 }
 function renterRejection() {
   filterSection.innerHTML = "";
+
+  if(rejectedList.length==0){
+   noJobsAvailable();
+  }
 
   for (let reject of rejectedList) {
     let div = document.createElement("div");
