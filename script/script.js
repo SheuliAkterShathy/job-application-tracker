@@ -5,6 +5,7 @@ let currentStatus = "all";
 let total = document.getElementById("total");
 let interviewCount = document.getElementById("interviewCount");
 let rejectedCount = document.getElementById("rejectedCount");
+let totalJobsCount = document.getElementById("total-jobs-count");
 
 const allFilterBtn = document.getElementById("all-filter-btn");
 const interviewFilterBtn = document.getElementById("interview-filter-btn");
@@ -18,6 +19,18 @@ function calculateCount() {
   total.innerText = allCardSection.children.length;
   interviewCount.innerText = interviewList.length;
   rejectedCount.innerText = rejectedList.length;
+
+  if (currentStatus == "all-filter-btn") {
+    totalJobsCount.innerText = allCardSection.children.length;
+    //  console.log(allCardSection.children.length)
+  } else if (currentStatus == "interview-filter-btn") {
+    totalJobsCount.innerText = interviewList.length + ' of '+ allCardSection.children.length;
+    //  console.log(interviewList.length + 'of'+ allCardSection.children.length +'jobs' )
+  } else if (currentStatus == "rejected-filter-btn") {
+    totalJobsCount.innerText = rejectedList.length + ' of '+  allCardSection.children.length ;
+    //  console.log(rejectedList.length + ' of'+ allCardSection.children.length +'jobs' )
+  }
+  // console.log(currentStatus)
 }
 
 calculateCount();
@@ -50,8 +63,7 @@ function toggleStyle(id) {
     filterSection.classList.remove("hidden");
     renterRejection();
   }
-
-  //  console.log('jjh',id)
+  calculateCount()
 }
 
 mainContainer.addEventListener("click", function (event) {
@@ -82,9 +94,11 @@ mainContainer.addEventListener("click", function (event) {
     rejectedList = rejectedList.filter(
       (item) => item.companyName != cardInfo.companyName,
     );
+
     if (currentStatus == "rejected-filter-btn") {
       renterRejection();
     }
+
     calculateCount();
   } else if (event.target.classList.contains("rejected-btn")) {
     const parenNode = event.target.parentNode.parentNode;
@@ -113,17 +127,18 @@ mainContainer.addEventListener("click", function (event) {
     interviewList = interviewList.filter(
       (item) => item.companyName != cardInfo.companyName,
     );
-     if (currentStatus == "interview-filter-btn") {
+
+    if (currentStatus == "interview-filter-btn") {
       renterInterview();
     }
+
     calculateCount();
   }
 });
 
-
-function noJobsAvailable(){
- filterSection.innerHTML = `
-  <div class="w-[85%] mx-auto bg-white p-6 rounded-lg space-y-5 text-center">
+function noJobsAvailable() {
+  filterSection.innerHTML = `
+  <div class="w-[85%] mx-auto bg-white p-14 rounded-lg space-y-5 text-center">
           <i class="fa-regular fa-file fa-4x text-[#002C5C]"></i>
           <h3>No jobs available</h3>
           <p>Check back soon for new job opportunities</p>
@@ -132,8 +147,8 @@ function noJobsAvailable(){
 }
 function renterInterview() {
   filterSection.innerHTML = "";
-  if(interviewList.length==0){
-   noJobsAvailable();
+  if (interviewList.length == 0) {
+    noJobsAvailable();
   }
 
   for (let interview of interviewList) {
@@ -185,8 +200,8 @@ function renterInterview() {
 function renterRejection() {
   filterSection.innerHTML = "";
 
-  if(rejectedList.length==0){
-   noJobsAvailable();
+  if (rejectedList.length == 0) {
+    noJobsAvailable();
   }
 
   for (let reject of rejectedList) {
