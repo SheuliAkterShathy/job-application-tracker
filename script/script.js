@@ -1,5 +1,6 @@
 let interviewList = [];
 let rejectedList = [];
+let allJobs = [];
 let currentStatus = "all";
 
 let total = document.getElementById("total");
@@ -14,23 +15,23 @@ const rejectedFilterBtn = document.getElementById("rejected-filter-btn");
 const mainContainer = document.querySelector("main");
 const allCardSection = document.getElementById("allCards");
 const filterSection = document.getElementById("filtered-section");
+const cards = document.querySelectorAll("#allCards>div");
 
 function calculateCount() {
   total.innerText = allCardSection.children.length;
   interviewCount.innerText = interviewList.length;
   rejectedCount.innerText = rejectedList.length;
+  totalJobsCount.innerText = allCardSection.children.length;
 
   if (currentStatus == "all-filter-btn") {
     totalJobsCount.innerText = allCardSection.children.length;
-    //  console.log(allCardSection.children.length)
   } else if (currentStatus == "interview-filter-btn") {
-    totalJobsCount.innerText = interviewList.length + ' of '+ allCardSection.children.length;
-    //  console.log(interviewList.length + 'of'+ allCardSection.children.length +'jobs' )
+    totalJobsCount.innerText =
+      interviewList.length + " of " + allCardSection.children.length;
   } else if (currentStatus == "rejected-filter-btn") {
-    totalJobsCount.innerText = rejectedList.length + ' of '+  allCardSection.children.length ;
-    //  console.log(rejectedList.length + ' of'+ allCardSection.children.length +'jobs' )
+    totalJobsCount.innerText =
+      rejectedList.length + " of " + allCardSection.children.length;
   }
-  // console.log(currentStatus)
 }
 
 calculateCount();
@@ -54,6 +55,7 @@ function toggleStyle(id) {
   if (id == "all-filter-btn") {
     allCardSection.classList.remove("hidden");
     filterSection.classList.add("hidden");
+    renderAll();
   } else if (id == "interview-filter-btn") {
     allCardSection.classList.add("hidden");
     filterSection.classList.remove("hidden");
@@ -63,8 +65,17 @@ function toggleStyle(id) {
     filterSection.classList.remove("hidden");
     renterRejection();
   }
-  calculateCount()
+  calculateCount();
 }
+
+cards.forEach((card) => {
+  allJobs.push({
+    companyName: card.querySelector(".company-name").innerText,
+    developer: card.querySelector(".developer").innerText,
+    status: card.querySelector(".status").innerText,
+    notes: card.querySelector(".notes").innerText,
+  });
+});
 
 mainContainer.addEventListener("click", function (event) {
   if (event.target.classList.contains("interview-btn")) {
@@ -134,6 +145,45 @@ mainContainer.addEventListener("click", function (event) {
 
     calculateCount();
   }
+
+  // delete-job
+  else if (event.target.classList.contains("delete-button")) {
+    const parenNode = event.target.parentNode.parentNode;
+
+    const companyName = parenNode.querySelector(".company-name").innerText;
+
+    const cardInfo = {
+      companyName,
+    };
+
+    allJobs = allJobs.filter(
+      (item) => item.companyName != cardInfo.companyName,
+    );
+
+   if(currentStatus == "all-filter-btn"){
+    renderAll
+   }
+
+    if (currentStatus == "interview-filter-btn") {
+       interviewList = interviewList.filter(
+      (item) => item.companyName != cardInfo.companyName
+    );
+      renterInterview();
+    }
+
+   
+
+    if (currentStatus == "rejected-filter-btn") {
+       rejectedList = rejectedList.filter(
+      (item) => item.companyName != cardInfo.companyName
+    );
+      renterRejection();
+    }
+
+    renderAll();
+
+    calculateCount();
+  }
 });
 
 function noJobsAvailable() {
@@ -144,6 +194,59 @@ function noJobsAvailable() {
           <p>Check back soon for new job opportunities</p>
       </div>
  `;
+}
+function renderAll() {
+  allCardSection.innerHTML = "";
+  // if (interviewList.length == 0) {
+  //   noJobsAvailable();
+  // }
+
+  for (let job of allJobs) {
+    console.log(job.companyName);
+    let div = document.createElement("div");
+    div.className =
+      "bg-white p-6 rounded-lg md:flex justify-between items-start shadow";
+    div.innerHTML = `
+       <div class="space-y-5">
+            <div>
+              <h2 class="company-name font-bold text-[#002C5C] text-[18px]">
+                ${job.companyName}
+              </h2>
+              <p class="developer"> ${job.developer}</p>
+            </div>
+            <p>
+              <span>Los Angeles, CA</span> • <span>Part-time</span> •
+              <span>$80,000 - $120,000</span>
+            </p>
+            <span
+              class="status border px-3 py-2 font-semibold rounded-md bg-[#F8FAFC] text-[#002C5C]"
+            >
+              ${job.status}
+            </span>
+            <p class="notes mt-5">
+              ${job.notes}
+            </p>
+            <button
+              class="interview-btn border border-green-500 text-green-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+            >
+              INTERVIEW
+            </button>
+            <button
+              class="rejected-btn border border-red-500 text-red-500 px-3 py-2 font-semibold rounded-md cursor-pointer"
+            >
+              REJECTED
+            </button>
+          </div>
+          <button
+            class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
+          >
+            <i class="delete-button fa-solid fa-trash-can"></i>
+          </button>
+      
+      
+      `;
+    allCardSection.appendChild(div);
+  }
 }
 function renterInterview() {
   filterSection.innerHTML = "";
@@ -189,7 +292,7 @@ function renterInterview() {
           <button
             class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
           >
-            <i class="fa-solid fa-trash-can"></i>
+            <i class="delete-button fa-solid fa-trash-can"></i>
           </button>
       
       
@@ -242,7 +345,7 @@ function renterRejection() {
           <button
             class="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full cursor-pointer hover:bg-red-400 hover:text-white transition"
           >
-            <i class="fa-solid fa-trash-can"></i>
+            <i class="delete-button fa-solid fa-trash-can"></i>
           </button>
       
       
@@ -250,3 +353,5 @@ function renterRejection() {
     filterSection.appendChild(div);
   }
 }
+
+// delete-item
