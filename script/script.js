@@ -160,23 +160,21 @@ mainContainer.addEventListener("click", function (event) {
       (item) => item.companyName != cardInfo.companyName,
     );
 
-   if(currentStatus == "all-filter-btn"){
-    renderAll
-   }
+    if (currentStatus == "all-filter-btn") {
+      renderAll;
+    }
 
     if (currentStatus == "interview-filter-btn") {
-       interviewList = interviewList.filter(
-      (item) => item.companyName != cardInfo.companyName
-    );
+      interviewList = interviewList.filter(
+        (item) => item.companyName != cardInfo.companyName,
+      );
       renterInterview();
     }
 
-   
-
     if (currentStatus == "rejected-filter-btn") {
-       rejectedList = rejectedList.filter(
-      (item) => item.companyName != cardInfo.companyName
-    );
+      rejectedList = rejectedList.filter(
+        (item) => item.companyName != cardInfo.companyName,
+      );
       renterRejection();
     }
 
@@ -197,12 +195,8 @@ function noJobsAvailable() {
 }
 function renderAll() {
   allCardSection.innerHTML = "";
-  // if (interviewList.length == 0) {
-  //   noJobsAvailable();
-  // }
 
   for (let job of allJobs) {
-    console.log(job.companyName);
     let div = document.createElement("div");
     div.className =
       "bg-white p-6 rounded-lg md:flex justify-between items-start shadow";
